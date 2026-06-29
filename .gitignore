@@ -1,0 +1,10 @@
+# Ignore the Python virtual environment folder
+env/
+.venv/
+__pycache__/
+*.pyc
+
+# Ignore local generated output files and data inputs
+final_output.json
+data_inputs/
+
