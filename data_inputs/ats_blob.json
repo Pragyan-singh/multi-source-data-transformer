@@ -1,0 +1,11 @@
+{
+  "candidates": [
+    {
+      "primary_email": "pragyan@eightfold.io",
+      "full_name": "Pragyan Singh",
+      "contact_number": "+91 98765-43210",
+      "address_summary": "Mohali, Punjab, IN",
+      "tags": ["react.js", "python", "linux"]
+    }
+  ]
+}
