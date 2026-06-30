@@ -1,22 +1,17 @@
 from typing import List, Optional, Dict, Any
 from pydantic import BaseModel, Field, EmailStr, validator
 
-# ==========================================
-# 1. Provenance & Metadata Sub-Models
-# ==========================================
 
 class FieldProvenance(BaseModel):
-    source: str          # e.g., "Recruiter CSV", "LinkedIn API", "Resume PDF"
-    method: str          # e.g., "exact_match", "regex_extraction", "llm_parsed"
-    confidence: float    # Normalized value between 0.0 and 1.0
+    source: str          
+    method: str       
+    confidence: float 
 
 class ProvenanceTrackedString(BaseModel):
     value: str
     provenance: FieldProvenance
 
-# ==========================================
-# 2. Complex Canonical Fields
-# ==========================================
+
 
 class LocationSchema(BaseModel):
     city: Optional[str] = None
@@ -26,8 +21,8 @@ class LocationSchema(BaseModel):
 class ExperienceSchema(BaseModel):
     company: str
     title: str
-    start_date: str      # Mandated format: YYYY-MM
-    end_date: Optional[str] = None  # YYYY-MM or null
+    start_date: str     
+    end_date: Optional[str] = None
     summary: Optional[str] = None
 
 class EducationSchema(BaseModel):
@@ -36,14 +31,12 @@ class EducationSchema(BaseModel):
     field: Optional[str] = None
     end_year: Optional[int] = None
 
-# ==========================================
-# 3. Complete Canonical Profile (Internal Truth)
-# ==========================================
+
 
 class CanonicalCandidateProfile(BaseModel):
     candidate_id: str = Field(description="Deterministic hash based on unique identifiers")
     
-    # We track provenance explicitly on high-stakes core fields
+
     full_name: ProvenanceTrackedString
     emails: List[str] = Field(default_factory=list, description="Unique, normalized, lowerecased emails")
     phones: List[str] = Field(default_factory=list, description="Unique E.164 formatted phone numbers")
@@ -57,6 +50,6 @@ class CanonicalCandidateProfile(BaseModel):
     experience: List[ExperienceSchema] = Field(default_factory=list)
     education: List[EducationSchema] = Field(default_factory=list)
     
-    # Global lineage metadata
+
     overall_confidence: float = Field(default=0.0, ge=0.0, le=1.0)
     raw_source_log: List[str] = Field(default_factory=list, description="List of all source files contributing to this profile")

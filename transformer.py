@@ -2,17 +2,10 @@ from typing import Dict, Any, List
 from models import CanonicalCandidateProfile
 
 class ConfigTransformer:
-    """
-    Dynamically reshapes a CanonicalCandidateProfile into a custom output schema
-    based on a runtime JSON configuration map.
-    """
 
     @staticmethod
     def get_nested_value(obj: Any, path: str) -> Any:
-        """
-        Safely extracts nested field data using dot notation or dictionary selectors.
-        e.g., "full_name.value" or "location.country"
-        """
+  
         if path == "full_name":
             return getattr(obj, "full_name").value
             
@@ -29,7 +22,6 @@ class ConfigTransformer:
             else:
                 return None
                 
-        # Flatten array for the singular primary_email layout mapping
         if isinstance(current, list) and len(current) > 0 and path == "emails":
             return current[0]
             

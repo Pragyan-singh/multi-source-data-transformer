@@ -21,10 +21,8 @@ def main():
 
     args = parser.parse_args()
 
-    # Initialize Engine
     engine = ProfileMergeEngine()
 
-    # 1. Ingestion Phase - Scan the entire folder for files matching target schemas
     if not os.path.exists(args.input_dir):
         print(f"[-] Error: Input directory '{args.input_dir}' does not exist.")
         return
@@ -43,15 +41,12 @@ def main():
             profiles = parse_ats_json(file_path)
             engine.add_profiles(profiles)
 
-    # Fetch deduplicated unified identities
     unified_profiles = engine.get_all_profiles()
     print(f"[+] Entity resolution complete. Compiled {len(unified_profiles)} unique candidate identities.")
 
-    # 2. Dynamic Transformation Layer Configuration Loading
     with open(args.config, "r", encoding="utf-8") as f:
         runtime_config = json.load(f)
 
-    # 3. Projection Phase
     transformer = ConfigTransformer()
     final_output_payload = []
 
@@ -62,7 +57,6 @@ def main():
         except ValueError as e:
             print(f"[-] Skipping entry due to projection constraint error: {e}")
 
-    # 4. Save Final Deterministic Result
     with open(args.output, "w", encoding="utf-8") as f:
         json.dump(final_output_payload, f, indent=2)
 
